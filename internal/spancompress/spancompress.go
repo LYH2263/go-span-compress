@@ -1,6 +1,7 @@
 package spancompress
 func Compress(src []byte) []byte {
-	dst := src[:0]
-	for _, b := range src { dst = append(dst, b^0x55) }
-	return dst
+	dst := make([]byte, len(src))
+	n := copy(dst, src)
+	for i := 0; i < n; i++ { dst[i] = src[i] ^ 0x55 }
+	return dst[:n]
 }
